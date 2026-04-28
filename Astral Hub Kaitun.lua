@@ -14,7 +14,7 @@
     false = disable feature
 --]]
 
-getgenv().Configs = {
+_G.Configs = {
 
     -- ================== BASIC FARMING & LEVELING ==================
     AutoFarming = true,          -- Master toggle for leveling & questing
@@ -49,6 +49,81 @@ getgenv().Configs = {
     -- ================== ADVANCED SYSTEMS (PART 2+) ==================
     AutoCyborg  = false,         -- Farm chests → Fist of Darkness → Cyborg race
     InfiniteAbilities = false,   -- Infinite energy, Soru, vision range
+
+    -- Sea Events (boats & creatures)
+    SeaEvents = {
+        Enable = false,
+        DangerLevel = "Lv 1",     -- "Lv 1" to "Lv Infinite"
+        SelectedBoat = "Guardian",
+        AutoSail = false,
+        KillShark = false,
+        KillTerrorShark = false,
+        KillPiranha = false,
+        KillFishCrew = false,
+        KillHauntedCrew = false,
+        KillPirateGrandBrigade = false,
+        KillFishBoat = false,
+        KillSeaBeast = false,
+        KillLeviathan = false,
+        KitsuneIsland = false,
+        ShrineActive = false,
+        CollectAzureEmber = false,
+        TradeAzureEmber = false,
+        AutoFactory = false,      -- Sea 2 factory raid
+        AutoPirateRaid = false,   -- Sea 1 pirate raid
+        HopLowPing = false,
+    },
+
+    -- Mirage Island
+    Mirage = {
+        FindMirage = false,
+        HighestPoint = false,
+        CollectGear = false,
+    },
+
+    -- Race V4
+    RaceV4 = {
+        CompleteTrials = false,
+        PullLever = false,
+        LookMoon = false,
+        CollectGear = false,
+        TeleportToTemple = false,
+        TeleportToDoor = false,
+        AutoTrain = false,
+        AutoBuyGear = false,
+        KillPlayerAfterTrial = false,
+    },
+
+    -- Dragon (Draco race)
+    Dragon = {
+        DojoBelt = false,
+        FarmBlazeEmber = false,
+        UpgradeDraco = false,
+        DragoV1 = false,
+        DragoV2 = false,
+        DragoV3 = false,
+        TrainDragoV4 = false,
+    },
+
+    -- Prehistoric Island / Volcanic
+    Prehistoric = {
+        FindIsland = false,
+        PatchEvent = false,
+        CollectDinoBones = false,
+        CollectDragonEggs = false,
+        ResetWhenComplete = false,
+        FullyVolcanic = false,    -- Full auto cycle: scrap → blaze → magnet → raid
+        SelectedBoat = "Guardian",
+        AutoRemoveLava = false,
+        AutoKillGolem = false,
+        AutoHitVolcanoRocks = false,
+    },
+
+    Fishing = {
+        Enable = false,
+        Rod = "Fishing Rod",      -- or "Magnet Rod", "Flame Rod", etc.
+        Bait = "Basic Bait",
+    },
 
     MaterialFarm = {
         Enable = false,
@@ -326,7 +401,7 @@ end
 
 --// ================== FPS BOOSTER ==================
 task.spawn(function()
-    if getgenv().Configs and getgenv().Configs["FPS Booster"] then
+    if _G.Configs and _G.Configs["FPS Booster"] then
         pcall(function() ReplicatedStorage:FindFirstChild("Effect"):Destroy() end)
         pcall(function()
             for _, conn in pairs(getconnections(Player.PlayerGui.Main.Settings.Buttons.FastModeButton.Activated)) do
@@ -1229,12 +1304,12 @@ task.spawn(function()
             LevelLabel.Text = "Level: " .. tostring(levelObj.Value)
 
 --// ================== AUTO SEA 2 QUEST (DRESSROSA UNLOCK) ==================
-getgenv().Configs = getgenv().Configs or {}
-getgenv().Configs.AutoSea2Quest = false          -- toggle this to enable
+_G.Configs = _G.Configs or {}
+_G.Configs.AutoSea2Quest = false          -- toggle this to enable
 
 task.spawn(function()
     while task.wait(0.5) do
-        local cfg = getgenv().Configs.AutoSea2Quest
+        local cfg = _G.Configs.AutoSea2Quest
         if not cfg then continue end
         if not World1 then continue end          -- only works in Sea 1
         if not Player.Data.Level.Value or Player.Data.Level.Value < 700 then continue end
@@ -1246,7 +1321,7 @@ task.spawn(function()
 
             -- Already in Sea 2? Disable this feature.
             if Workspace.Map:FindFirstChild("Dressrosa") then
-                getgenv().Configs.AutoSea2Quest = false
+                _G.Configs.AutoSea2Quest = false
                 return
             end
 
@@ -1288,25 +1363,25 @@ task.spawn(function()
                     -- Ice Admiral dead – travel to Sea 2
                     repl.Remotes.CommF_:InvokeServer("TravelDressrosa")
                     UpdateStatus("Travelling to Sea 2...")
-                    getgenv().Configs.AutoSea2Quest = false
+                    _G.Configs.AutoSea2Quest = false
                     task.wait(5)
                 end
             else
                 -- Something went wrong – just try to travel
                 repl.Remotes.CommF_:InvokeServer("TravelDressrosa")
-                getgenv().Configs.AutoSea2Quest = false
+                _G.Configs.AutoSea2Quest = false
             end
         end)
     end
 end)
 
 --// ================== AUTO SEA 3 QUEST (ZOU UNLOCK) ==================
-getgenv().Configs = getgenv().Configs or {}
-getgenv().Configs.AutoSea3Quest = false          -- toggle this to enable
+_G.Configs = _G.Configs or {}
+_G.Configs.AutoSea3Quest = false          -- toggle this to enable
 
 task.spawn(function()
     while task.wait(0.5) do
-        local cfg = getgenv().Configs.AutoSea3Quest
+        local cfg = _G.Configs.AutoSea3Quest
         if not cfg then continue end
         if not World2 then continue end          -- only works in Sea 2
         if not Player.Data.Level.Value or Player.Data.Level.Value < 1500 then continue end
@@ -1320,7 +1395,7 @@ task.spawn(function()
                 repl.Remotes.CommF_:InvokeServer("TravelZou")
                 UpdateStatus("Zou quest completed – travelling to Sea 3...")
                 -- disable this feature so we don't keep trying
-                getgenv().Configs.AutoSea3Quest = false
+                _G.Configs.AutoSea3Quest = false
                 task.wait(30)
                 return
             end
@@ -1386,7 +1461,7 @@ task.spawn(function()
             if repl.Remotes.CommF_:InvokeServer("ZQuestProgress", "Check") == 1 then
                 repl.Remotes.CommF_:InvokeServer("TravelZou")
                 UpdateStatus("Zou quest complete! Travelling to Sea 3...")
-                getgenv().Configs.AutoSea3Quest = false
+                _G.Configs.AutoSea3Quest = false
                 task.wait(30)
             end
         end)
@@ -1502,26 +1577,26 @@ UpdateStatus("Ready")
 --]]
 
 --// ================== CONFIGS EXTENSION (already in Part1, but we re‑ensure) ==================
-getgenv().Configs = getgenv().Configs or {}
-getgenv().Configs.AutoCyborg         = false
-getgenv().Configs.SeaEvents          = { Enable=false, DangerLevel="Lv 1", SelectedBoat="Guardian", AutoSail=false,
+_G.Configs = _G.Configs or {}
+_G.Configs.AutoCyborg         = false
+_G.Configs.SeaEvents          = { Enable=false, DangerLevel="Lv 1", SelectedBoat="Guardian", AutoSail=false,
                                         KillShark=false, KillTerrorShark=false, KillPiranha=false,
                                         KillFishCrew=false, KillHauntedCrew=false, KillPirateGrandBrigade=false,
                                         KillFishBoat=false, KillSeaBeast=false, KillLeviathan=false,
                                         KitsuneIsland=false, ShrineActive=false, CollectAzureEmber=false,
                                         TradeAzureEmber=false, AutoFactory=false, AutoPirateRaid=false,
                                         HopLowPing=false }
-getgenv().Configs.Mirage             = { FindMirage=false, HighestPoint=false, CollectGear=false }
-getgenv().Configs.RaceV4             = { CompleteTrials=false, TrainV4=false, TeleportToDoors=false, KillPlayerAfterTrial=false }
-getgenv().Configs.Dragon             = { DojoBelt=false, FarmBlazeEmber=false, UpgradeDraco=false, DragoV1=false, DragoV2=false, DragoV3=false, TrainDragoV4=false }
-getgenv().Configs.Prehistoric        = { FindIsland=false, PatchEvent=false, CollectDinoBones=false, CollectDragonEggs=false, ResetWhenComplete=false, SelectedBoat="Guardian" }
-getgenv().Configs.Fishing            = { Enable=false, Rod="Fishing Rod", Bait="Basic Bait" }
-getgenv().Configs.MaterialFarm       = { Enable=false, SelectedMaterial=nil }
-getgenv().Configs.BossFarming        = {}
-getgenv().Configs.ESP                = { Players=false, Fruits=false, Chests=false, IslandLocations=false, Berries=false }
-getgenv().Configs.Misc               = { PanicMode=false, RemoveHitVFX=false, DisableNotifications=false, ObservationFarm=false, AutoCitizenQuest=false, AutoTrainingDummy=false, AutoRandomBone=false }
-getgenv().Configs.FastAttack         = true
-getgenv().Configs.InfiniteAbilities  = false
+_G.Configs.Mirage             = { FindMirage=false, HighestPoint=false, CollectGear=false }
+_G.Configs.RaceV4             = { CompleteTrials=false, TrainV4=false, TeleportToDoors=false, KillPlayerAfterTrial=false }
+_G.Configs.Dragon             = { DojoBelt=false, FarmBlazeEmber=false, UpgradeDraco=false, DragoV1=false, DragoV2=false, DragoV3=false, TrainDragoV4=false }
+_G.Configs.Prehistoric        = { FindIsland=false, PatchEvent=false, CollectDinoBones=false, CollectDragonEggs=false, ResetWhenComplete=false, SelectedBoat="Guardian" }
+_G.Configs.Fishing            = { Enable=false, Rod="Fishing Rod", Bait="Basic Bait" }
+_G.Configs.MaterialFarm       = { Enable=false, SelectedMaterial=nil }
+_G.Configs.BossFarming        = {}
+_G.Configs.ESP                = { Players=false, Fruits=false, Chests=false, IslandLocations=false, Berries=false }
+_G.Configs.Misc               = { PanicMode=false, RemoveHitVFX=false, DisableNotifications=false, ObservationFarm=false, AutoCitizenQuest=false, AutoTrainingDummy=false, AutoRandomBone=false }
+_G.Configs.FastAttack         = true
+_G.Configs.InfiniteAbilities  = false
 
 --// ----------------------------------------------------------------
 --  AUTO CYBORG CHEST FARMING (from chest4_optimized.lua)
@@ -1614,12 +1689,12 @@ end
 
 task.spawn(function()
     while task.wait(0.5) do
-        if not getgenv().Configs.AutoCyborg then continue end
+        if not _G.Configs.AutoCyborg then continue end
         pcall(function()
-            if IsCyborg() then getgenv().Configs.AutoCyborg=false; UpdateStatus("Cyborg Race Acquired!"); return end
+            if IsCyborg() then _G.Configs.AutoCyborg=false; UpdateStatus("Cyborg Race Acquired!"); return end
             if HasCoreBrain() and not IsCyborg() then
                 EquipCoreBrain(); ClickDetectorSafe(); task.wait(5)
-                if BuyCyborgRace() then getgenv().Configs.AutoCyborg=false; UpdateStatus("Cyborg Purchased!") return end
+                if BuyCyborgRace() then _G.Configs.AutoCyborg=false; UpdateStatus("Cyborg Purchased!") return end
             end
             if HasFistOfDarkness() and not CyborgFistDetected then
                 CyborgFistDetected = true; UpdateStatus("Fist of Darkness found!")
@@ -1665,7 +1740,7 @@ end
 
 task.spawn(function()
     while task.wait(1) do
-        local cfg = getgenv().Configs.SeaEvents
+        local cfg = _G.Configs.SeaEvents
         if not cfg.Enable then continue end
         pcall(function()
             if cfg.AutoSail then
@@ -1748,7 +1823,7 @@ end)
 --// ----------------------------------------------------------------
 task.spawn(function()
     while task.wait(1) do
-        if not getgenv().Configs.Mirage.FindMirage then continue end
+        if not _G.Configs.Mirage.FindMirage then continue end
         pcall(function()
             if not Workspace._WorldOrigin.Locations:FindFirstChild("Mirage Island",true) then
                 local boat = CheckBoat()
@@ -1770,7 +1845,7 @@ end)
 
 task.spawn(function()
     while task.wait(0.2) do
-        if not getgenv().Configs.Mirage.CollectGear then continue end
+        if not _G.Configs.Mirage.CollectGear then continue end
         pcall(function()
             for _, part in ipairs(Workspace.Map.MysticIsland:GetDescendants()) do
                 if part.Name=="Part" and part:IsA("MeshPart") then TweenTo(part.CFrame); break end
@@ -1784,7 +1859,7 @@ end)
 --// ----------------------------------------------------------------
 task.spawn(function()
     while task.wait(0.5) do
-        if not getgenv().Configs.RaceV4.CompleteTrials then continue end
+        if not _G.Configs.RaceV4.CompleteTrials then continue end
         pcall(function()
             local race = Player.Data.Race.Value
             if race=="Mink" then
@@ -1810,7 +1885,7 @@ end)
 
 task.spawn(function()
     while task.wait(0.2) do
-        if not getgenv().Configs.RaceV4.KillPlayerAfterTrial then continue end
+        if not _G.Configs.RaceV4.KillPlayerAfterTrial then continue end
         for _, p in ipairs(Players:GetPlayers()) do
             if p~=Player and p.Character and p.Character:FindFirstChild("HumanoidRootPart") and p.Character.Humanoid.Health>0 then
                 if (Player.Character.HumanoidRootPart.Position-p.Character.HumanoidRootPart.Position).Magnitude<250 then
@@ -1826,7 +1901,7 @@ end)
 --// ----------------------------------------------------------------
 task.spawn(function()
     while task.wait(0.5) do
-        if not getgenv().Configs.Dragon.DojoBelt then continue end
+        if not _G.Configs.Dragon.DojoBelt then continue end
         pcall(function()
             local net = replicated.Modules.Net:FindFirstChild("RF/InteractDragonQuest")
             if not net then return end
@@ -1836,10 +1911,10 @@ task.spawn(function()
             else
                 local belt = result.Quest and result.Quest.BeltName
                 if belt=="White" then local m=GetAliveBoss("Skull Slayer"); if m then TweenTo(m.HumanoidRootPart.CFrame*CFrame.new(0,20,0)) end
-                elseif belt=="Yellow" then getgenv().Configs.SeaEvents.Enable=true; getgenv().Configs.SeaEvents.KillSeaBeast=true; getgenv().Configs.SeaEvents.AutoSail=true
-                elseif belt=="Green" then getgenv().Configs.SeaEvents.AutoSail=true
-                elseif belt=="Red" then getgenv().Configs.SeaEvents.KillFishBoat=true; getgenv().Configs.SeaEvents.AutoSail=true
-                elseif belt=="Black" then getgenv().Configs.Prehistoric.FindIsland=true
+                elseif belt=="Yellow" then _G.Configs.SeaEvents.Enable=true; _G.Configs.SeaEvents.KillSeaBeast=true; _G.Configs.SeaEvents.AutoSail=true
+                elseif belt=="Green" then _G.Configs.SeaEvents.AutoSail=true
+                elseif belt=="Red" then _G.Configs.SeaEvents.KillFishBoat=true; _G.Configs.SeaEvents.AutoSail=true
+                elseif belt=="Black" then _G.Configs.Prehistoric.FindIsland=true
                 end
             end
         end)
@@ -1851,14 +1926,14 @@ end)
 --// ----------------------------------------------------------------
 task.spawn(function()
     while task.wait(1) do
-        if not getgenv().Configs.Prehistoric.FindIsland then continue end
+        if not _G.Configs.Prehistoric.FindIsland then continue end
         pcall(function()
             if not Workspace._WorldOrigin.Locations:FindFirstChild("Prehistoric Island",true) then
                 local boat = CheckBoat()
                 if not boat then
                     TweenTo(CFrame.new(-16927.451,9.086,433.864))
                     task.wait(1)
-                    replicated.Remotes.CommF_:InvokeServer("BuyBoat",getgenv().Configs.Prehistoric.SelectedBoat or "Guardian")
+                    replicated.Remotes.CommF_:InvokeServer("BuyBoat",_G.Configs.Prehistoric.SelectedBoat or "Guardian")
                 else
                     if Player.Character.Humanoid.Sit==false then SitOnBoat(boat)
                     else TweenTo(CFrame.new(Vector3.new(-10000000,31,37016.25))) end
@@ -1872,7 +1947,7 @@ end)
 
 task.spawn(function()
     while task.wait(0.5) do
-        if not getgenv().Configs.Prehistoric.PatchEvent then continue end
+        if not _G.Configs.Prehistoric.PatchEvent then continue end
         pcall(function()
             local pre = Workspace.Map:FindFirstChild("PrehistoricIsland")
             if not pre then return end
@@ -1911,12 +1986,12 @@ end)
 --// ----------------------------------------------------------------
 task.spawn(function()
     while task.wait(3) do
-        if not getgenv().Configs.Dragon.DragoV1 then continue end
+        if not _G.Configs.Dragon.DragoV1 then continue end
         pcall(function()
             if CheckItem("Dragon Egg")<1 then
-                getgenv().Configs.Prehistoric.FindIsland=true; getgenv().Configs.Prehistoric.PatchEvent=true; getgenv().Configs.Prehistoric.CollectDragonEggs=true
+                _G.Configs.Prehistoric.FindIsland=true; _G.Configs.Prehistoric.PatchEvent=true; _G.Configs.Prehistoric.CollectDragonEggs=true
             else
-                getgenv().Configs.Prehistoric.FindIsland=false; getgenv().Configs.Prehistoric.PatchEvent=false; getgenv().Configs.Prehistoric.CollectDragonEggs=false
+                _G.Configs.Prehistoric.FindIsland=false; _G.Configs.Prehistoric.PatchEvent=false; _G.Configs.Prehistoric.CollectDragonEggs=false
             end
         end)
     end
@@ -1924,7 +1999,7 @@ end)
 
 task.spawn(function()
     while task.wait(1) do
-        if not getgenv().Configs.Dragon.DragoV2 then continue end
+        if not _G.Configs.Dragon.DragoV2 then continue end
         pcall(function()
             local flowers = Workspace:FindFirstChild("FireFlowers")
             if not flowers then
@@ -1946,10 +2021,10 @@ end)
 
 task.spawn(function()
     while task.wait(2) do
-        if not getgenv().Configs.Dragon.DragoV3 then continue end
+        if not _G.Configs.Dragon.DragoV3 then continue end
         pcall(function()
-            getgenv().Configs.SeaEvents.Enable=true; getgenv().Configs.SeaEvents.KillTerrorShark=true; getgenv().Configs.SeaEvents.AutoSail=true; getgenv().Configs.SeaEvents.DangerLevel="Lv Infinite"
-            if not CheckBoss("Terrorshark") then getgenv().Configs.Dragon.DragoV3=false end
+            _G.Configs.SeaEvents.Enable=true; _G.Configs.SeaEvents.KillTerrorShark=true; _G.Configs.SeaEvents.AutoSail=true; _G.Configs.SeaEvents.DangerLevel="Lv Infinite"
+            if not CheckBoss("Terrorshark") then _G.Configs.Dragon.DragoV3=false end
         end)
     end
 end)
@@ -1959,9 +2034,9 @@ end)
 --// ----------------------------------------------------------------
 task.spawn(function()
     while task.wait(1) do
-        if not getgenv().Configs.Fishing.Enable then continue end
+        if not _G.Configs.Fishing.Enable then continue end
         pcall(function()
-            local rod = getgenv().Configs.Fishing.Rod; local char = Player.Character
+            local rod = _G.Configs.Fishing.Rod; local char = Player.Character
             if not char then return end
             if not char:FindFirstChild(rod) then
                 local r = Player.Backpack:FindFirstChild(rod)
@@ -2020,7 +2095,7 @@ end
 
 task.spawn(function()
     while task.wait(0.5) do
-        local cfg = getgenv().Configs.MaterialFarm
+        local cfg = _G.Configs.MaterialFarm
         if not cfg.Enable or not cfg.SelectedMaterial then continue end
         pcall(function()
             local mobs, pos = GetMaterialMobs(cfg.SelectedMaterial)
@@ -2049,10 +2124,10 @@ local allBosses = {
 }
 for _, boss in ipairs(allBosses) do
     local key = "Auto"..boss.Name:gsub(" ","")
-    getgenv().Configs.BossFarming[key] = false
+    _G.Configs.BossFarming[key] = false
     task.spawn(function()
         while task.wait(1) do
-            if not getgenv().Configs.BossFarming[key] then continue end
+            if not _G.Configs.BossFarming[key] then continue end
             pcall(function()
                 if currentWorld~=boss.World then return end
                 local b = GetAliveBoss(boss.Name)
@@ -2067,7 +2142,7 @@ end
 --// ----------------------------------------------------------------
 task.spawn(function()
     while task.wait(1) do
-        local esp = getgenv().Configs.ESP
+        local esp = _G.Configs.ESP
         if not esp then continue end
         pcall(function()
             if esp.Players then
@@ -2145,7 +2220,7 @@ end)
 -- Night Slayer style (from Code_Fast_Attack)
 task.spawn(function()
     while task.wait(0.00001) do
-        if not getgenv().Configs.FastAttack then continue end
+        if not _G.Configs.FastAttack then continue end
         pcall(function()
             local char = Player.Character; if not char or not char:FindFirstChild("HumanoidRootPart") then return end
             local tool = char:FindFirstChildOfClass("Tool"); if not tool then return end
@@ -2167,7 +2242,7 @@ end)
 task.spawn(function()
     local CombatUtil = nil; pcall(function() CombatUtil = require(replicated.Modules.CombatUtil) end)
     while task.wait(0.05) do
-        if not getgenv().Configs.FastAttack or not CombatUtil then continue end
+        if not _G.Configs.FastAttack or not CombatUtil then continue end
         pcall(function()
             local char = Player.Character; if not char or not char:FindFirstChild("HumanoidRootPart") then return end
             local tool = char:FindFirstChildOfClass("Tool"); if not tool then return end
@@ -2190,7 +2265,7 @@ end)
 --// ----------------------------------------------------------------
 --  FIGHTING STYLES AUTO-BUY & MASTERY (abbreviated, already done in Part3)
 --// ----------------------------------------------------------------
--- Re‑implement the full chain here to be self‐contained
+-- Re‑implement the full chain here to be self‑contained
 local FS_bought = {BlackLeg=false,Electro=false,FishmanKarate=false,DragonClaw=false,Superhuman=false,DeathStep=false,SharkmanKarate=false,ElectricClaw=false,DragonTalon=false,Godhuman=false}
 function GetMastery(name)
     local t = Player.Character and Player.Character:FindFirstChild(name) or Player.Backpack:FindFirstChild(name)
@@ -2219,7 +2294,7 @@ end)
 --// ----------------------------------------------------------------
 task.spawn(function()
     while task.wait(1) do
-        if not getgenv().Configs.Misc.PanicMode then continue end
+        if not _G.Configs.Misc.PanicMode then continue end
         pcall(function()
             local hum = Player.Character and Player.Character.Humanoid
             if hum and hum.Health>0 and (hum.Health/hum.MaxHealth)<0.25 then
@@ -2231,7 +2306,7 @@ end)
 
 task.spawn(function()
     while task.wait(0.5) do
-        if not getgenv().Configs.Misc.RemoveHitVFX then continue end
+        if not _G.Configs.Misc.RemoveHitVFX then continue end
         pcall(function()
             for _, v in ipairs(Workspace._WorldOrigin:GetChildren()) do
                 if v.Name=="SlashHit" or v.Name=="CurvedRing" or v.Name=="SwordSlash" or v.Name=="SlashTail" then v:Destroy() end
@@ -2242,7 +2317,7 @@ end)
 
 task.spawn(function()
     while task.wait(1) do
-        if not getgenv().Configs.Misc.DisableNotifications then continue end
+        if not _G.Configs.Misc.DisableNotifications then continue end
         pcall(function() if Player.PlayerGui:FindFirstChild("Notifications") then Player.PlayerGui.Notifications.Enabled=false end end)
     end
 end)
@@ -2252,7 +2327,7 @@ end)
 --// ----------------------------------------------------------------
 task.spawn(function()
     while task.wait(0.2) do
-        if not getgenv().Configs.InfiniteAbilities then continue end
+        if not _G.Configs.InfiniteAbilities then continue end
         pcall(function()
             local e = Player.Character and Player.Character:FindFirstChild("Energy")
             if e then e.Value = e.MaxValue end
@@ -2309,21 +2384,21 @@ local function DeterminePriorityQuest()
     if not HasItem("Dark Dagger") and World3 and CheckBoss("Rip_indra") then return "DarkDagger" end
 
     -- --- Race evolutions ---
-    if getgenv().Configs.Quest["Evo Race V1"] and World2 and lvl >= 850 then
+    if _G.Configs.Quest["Evo Race V1"] and World2 and lvl >= 850 then
         if replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") ~= -2 then return "EvoRaceV1" end
     end
-    if getgenv().Configs.Quest["Evo Race V2"] and World2 and lvl >= 1400 then
+    if _G.Configs.Quest["Evo Race V2"] and World2 and lvl >= 1400 then
         if replicated.Remotes.CommF_:InvokeServer("TalkTrevor", "1") == 0 then return "EvoRaceV2" end
     end
     if World2 and lvl >= 900 and replicated.Remotes.CommF_:InvokeServer("TalkTrevor", "1") ~= 0 and not IsCyborg() then return "DonSwan" end
     if World2 and lvl >= 850 and replicated.Remotes.CommF_:InvokeServer("BartiloQuestProgress", "Bartilo") ~= 3 then return "Bartilo" end
 
     -- --- V4 ---
-    if getgenv().Configs.Quest["Pull Lerver"] and World3 and Workspace.Map:FindFirstChild("MysticIsland") then return "PullLever" end
-    if getgenv().Configs.RaceV4 and getgenv().Configs.RaceV4.CompleteTrials and World3 then return "RaceV4" end
+    if _G.Configs.Quest["Pull Lerver"] and World3 and Workspace.Map:FindFirstChild("MysticIsland") then return "PullLever" end
+    if _G.Configs.RaceV4 and _G.Configs.RaceV4.CompleteTrials and World3 then return "RaceV4" end
 
     -- --- RGB Haki ---
-    if getgenv().Configs.Quest["RGB Haki"] and lvl >= 2000 then
+    if _G.Configs.Quest["RGB Haki"] and lvl >= 2000 then
         if replicated.Remotes.CommF_:InvokeServer("HornedMan", "Bet") == nil then return "RGB" end
     end
 
@@ -2394,7 +2469,7 @@ local CurrentQuest = nil
 
 task.spawn(function()
     while task.wait() do
-        if not getgenv().Configs.AutoFarming then continue end
+        if not _G.Configs.AutoFarming then continue end
         pcall(function()
             CurrentQuest = DeterminePriorityQuest()
             if not CurrentQuest then return end
@@ -2603,7 +2678,7 @@ local RaidState = { SelectedMap = "Ice", InRaid = false }
 task.spawn(function()
     while task.wait(1) do
         if CurrentQuest then continue end
-        if not getgenv().Configs.RaidSettings.Enabled then continue end
+        if not _G.Configs.RaidSettings.Enabled then continue end
         pcall(function()
             local fruitName = Player.Data.DevilFruit.Value
             if fruitName:find("Dark") then RaidState.SelectedMap = "Dark"
@@ -2667,7 +2742,7 @@ end)
 --// ================== FULLY VOLCANIC MASTER LOOP ==================
 local VolcanoPhase = 0 -- 0:idle, 1:scrap, 2:blaze, 3:craft, 4:sail, 5:raid
 local function FullyVolcanicCycle()
-    while getgenv().Configs.FullyVolcanic do
+    while _G.Configs.FullyVolcanic do
         if CheckItem("Scrap Metal") < 10 then
             VolcanoPhase = 1
             UpdateStatus("Volcanic: Scrap Metal " .. CheckItem("Scrap Metal") .. "/10")
@@ -2719,27 +2794,27 @@ local function FullyVolcanicCycle()
         elseif not Workspace._WorldOrigin.Locations:FindFirstChild("Prehistoric Island") then
             VolcanoPhase = 4
             UpdateStatus("Volcanic: Sailing to island...")
-            getgenv().Configs.Prehistoric.FindIsland = true
+            _G.Configs.Prehistoric.FindIsland = true
             local elapsed = 0
             while not Workspace._WorldOrigin.Locations:FindFirstChild("Prehistoric Island") and elapsed < 600 do
                 task.wait(1); elapsed = elapsed + 1
             end
-            getgenv().Configs.Prehistoric.FindIsland = false
+            _G.Configs.Prehistoric.FindIsland = false
         else
             VolcanoPhase = 5
             UpdateStatus("Volcanic: Completing raid...")
-            getgenv().Configs.Prehistoric.PatchEvent = true
-            getgenv().Configs.Prehistoric.CollectDragonEggs = true
-            getgenv().Configs.Prehistoric.CollectDinoBones = true
+            _G.Configs.Prehistoric.PatchEvent = true
+            _G.Configs.Prehistoric.CollectDragonEggs = true
+            _G.Configs.Prehistoric.CollectDinoBones = true
             local start = os.time()
             local eventDone = false
             while not eventDone and os.time() - start < 360 do
                 task.wait(1)
                 if not Workspace._WorldOrigin.Locations:FindFirstChild("Prehistoric Island") and os.time() - start > 30 then eventDone = true end
             end
-            getgenv().Configs.Prehistoric.PatchEvent = false
-            getgenv().Configs.Prehistoric.CollectDragonEggs = false
-            getgenv().Configs.Prehistoric.CollectDinoBones = false
+            _G.Configs.Prehistoric.PatchEvent = false
+            _G.Configs.Prehistoric.CollectDragonEggs = false
+            _G.Configs.Prehistoric.CollectDinoBones = false
             -- Reset character for next cycle
             pcall(function() if Player.Character and Player.Character:FindFirstChild("Humanoid") then Player.Character.Humanoid.Health = 0 end end)
             task.wait(5)
@@ -2750,7 +2825,7 @@ end
 
 task.spawn(function()
     while task.wait(2) do
-        if getgenv().Configs.FullyVolcanic and getgenv().Configs.AutoFarming then
+        if _G.Configs.FullyVolcanic and _G.Configs.AutoFarming then
             task.spawn(FullyVolcanicCycle)
             break
         end
@@ -2760,7 +2835,7 @@ end)
 --// ================== AUTO FRUIT STORE / COLLECT / RANDOM ==================
 task.spawn(function()
     while task.wait(3) do
-        if not getgenv().Configs.AutoStoreFruit then continue end
+        if not _G.Configs.AutoStoreFruit then continue end
         pcall(function()
             for _, t in ipairs(Player.Backpack:GetChildren()) do
                 if t:IsA("Tool") and t:GetAttribute("OriginalName") and string.find(t.Name, "Fruit") then
@@ -2778,7 +2853,7 @@ end)
 
 task.spawn(function()
     while task.wait(2) do
-        if not getgenv().Configs.AutoCollectFruit then continue end
+        if not _G.Configs.AutoCollectFruit then continue end
         pcall(function()
             for _, obj in ipairs(Workspace:GetChildren()) do
                 if obj:IsA("Tool") and obj.Name:find("Fruit") and obj:FindFirstChild("Handle") then
@@ -2793,7 +2868,7 @@ end)
 
 task.spawn(function()
     while task.wait(10) do
-        if not getgenv().Configs.AutoRandomFruit then continue end
+        if not _G.Configs.AutoRandomFruit then continue end
         pcall(function() replicated.Remotes.CommF_:InvokeServer("Cousin", "Buy") end)
     end
 end)
@@ -2801,7 +2876,7 @@ end)
 --// ================== AUTO CHEST & BERRY COLLECT ==================
 task.spawn(function()
     while task.wait(1) do
-        if not getgenv().Configs.AutoCollectChest then continue end
+        if not _G.Configs.AutoCollectChest then continue end
         pcall(function()
             local chest = GetChest()
             if chest then
@@ -2815,7 +2890,7 @@ end)
 
 task.spawn(function()
     while task.wait(1) do
-        if not getgenv().Configs.AutoBerry then continue end
+        if not _G.Configs.AutoBerry then continue end
         pcall(function()
             for _, bush in ipairs(Workspace:GetDescendants()) do
                 if bush:IsA("Model") and bush:GetAttribute("BerryBush") then
@@ -2835,7 +2910,7 @@ end)
 --// ================== AUTO BONE / ECTOPLASM EXCHANGE ==================
 task.spawn(function()
     while task.wait(5) do
-        if not getgenv().Configs.Misc.AutoRandomBone then continue end
+        if not _G.Configs.Misc.AutoRandomBone then continue end
         pcall(function()
             while replicated.Remotes.CommF_:InvokeServer("Bones", "Check") > 0 do
                 replicated.Remotes.CommF_:InvokeServer("Bones", "Buy", 1, 1)
@@ -2858,7 +2933,7 @@ end)
 --// ================== AUTO OBSERVATION V2 (DODGE TRAINING) ==================
 task.spawn(function()
     while task.wait(0.3) do
-        if not getgenv().Configs.ObservationFarm then continue end
+        if not _G.Configs.ObservationFarm then continue end
         pcall(function()
             replicated.Remotes.CommE:FireServer("Ken", true)
             local dodging = Player:GetAttribute("KenDodgesLeft") ~= 0
@@ -2876,7 +2951,7 @@ end)
 --// ================== INFINITE ABILITIES ==================
 task.spawn(function()
     while task.wait(0.2) do
-        if not getgenv().Configs.InfiniteAbilities then continue end
+        if not _G.Configs.InfiniteAbilities then continue end
         pcall(function()
             local e = Player.Character and Player.Character:FindFirstChild("Energy")
             if e then e.Value = e.MaxValue end
@@ -2891,7 +2966,7 @@ end)
 --// ================== AUTO FACTORY & PIRATE RAID ==================
 task.spawn(function()
     while task.wait(2) do
-        if not (getgenv().Configs.SeaEvents and getgenv().Configs.SeaEvents.AutoFactory) then continue end
+        if not (_G.Configs.SeaEvents and _G.Configs.SeaEvents.AutoFactory) then continue end
         if World2 then
             local core = GetAliveBoss("Core")
             if core then TweenTo(core.HumanoidRootPart.CFrame * CFrame.new(0, 40, 0)) else TweenTo(CFrame.new(448.47, 199.36, -441.39)) end
@@ -2901,7 +2976,7 @@ end)
 
 task.spawn(function()
     while task.wait(2) do
-        if not (getgenv().Configs.SeaEvents and getgenv().Configs.SeaEvents.AutoPirateRaid) then continue end
+        if not (_G.Configs.SeaEvents and _G.Configs.SeaEvents.AutoPirateRaid) then continue end
         if World1 then
             local mob = GetAliveMonster("Galley Pirate") or GetAliveMonster("Galley Captain")
             if mob then TweenTo(mob.HumanoidRootPart.CFrame * CFrame.new(0, 30, 0)) else TweenTo(CFrame.new(-5539, 314, -2972)) end
@@ -2912,7 +2987,7 @@ end)
 --// ================== AUTO TRAINING DUMMY ==================
 task.spawn(function()
     while task.wait(1) do
-        if not getgenv().Configs.Misc.AutoTrainingDummy then continue end
+        if not _G.Configs.Misc.AutoTrainingDummy then continue end
         pcall(function()
             if Player.PlayerGui.Main.Quest.Visible == false then
                 replicated.Remotes.CommF_:InvokeServer("ArenaTrainer")
@@ -2927,7 +3002,7 @@ end)
 --// ================== AUTO CITIZEN QUEST ==================
 task.spawn(function()
     while task.wait(1) do
-        if not getgenv().Configs.Misc.AutoCitizenQuest then continue end
+        if not _G.Configs.Misc.AutoCitizenQuest then continue end
         pcall(function()
             local progress = replicated.Remotes.CommF_:InvokeServer("CitizenQuestProgress", "Citizen")
             if progress == 0 then
@@ -2949,7 +3024,7 @@ end)
 --// ================== KILL AURA & STUN PREVENTION ==================
 task.spawn(function()
     while task.wait(0.05) do
-        if not getgenv().Configs.AutoFarming then continue end
+        if not _G.Configs.AutoFarming then continue end
         pcall(function()
             for _, enemy in ipairs(Workspace.Enemies:GetChildren()) do
                 if enemy:FindFirstChild("Humanoid") and enemy.Humanoid.Health > 0 and enemy:FindFirstChild("HumanoidRootPart") then
@@ -2980,7 +3055,7 @@ end)
 --// ================== AUTO BUSO COLORS (RAINBOW) ==================
 task.spawn(function()
     while task.wait(5) do
-        if not getgenv().Configs.Quest["RGB Haki"] or Player.Data.Level.Value < 2000 then continue end
+        if not _G.Configs.Quest["RGB Haki"] or Player.Data.Level.Value < 2000 then continue end
         pcall(function()
             if replicated.Remotes.CommF_:InvokeServer("HornedMan", "Bet") ~= 1 then
                 replicated.Remotes.CommF_:InvokeServer("HornedMan", "Bet")
@@ -2998,10 +3073,10 @@ local hopBosses = {
 }
 for _, b in ipairs(hopBosses) do
     local key = "AutoHop" .. b.name:gsub(" ", "")
-    getgenv().Configs.BossFarming[key] = false
+    _G.Configs.BossFarming[key] = false
     task.spawn(function()
         while task.wait(1) do
-            if not getgenv().Configs.BossFarming[key] then continue end
+            if not _G.Configs.BossFarming[key] then continue end
             if currentWorld ~= b.world then return end
             local boss = GetAliveBoss(b.name)
             if boss then TweenTo(boss.HumanoidRootPart.CFrame * CFrame.new(0, 30, 0))
@@ -3026,7 +3101,7 @@ UpdateStatus("Part 3 (Rewritten)")
 -- Method 2: Kaitun Style (CollectionService / RemoteEvent based)
 task.spawn(function()
     while task.wait(0.000000002) do -- as fast as practically possible
-        if not getgenv().Configs.FastAttack then continue end
+        if not _G.Configs.FastAttack then continue end
         pcall(function()
             local char = Player.Character
             if not char or not char:FindFirstChild("HumanoidRootPart") then return end
@@ -3066,7 +3141,7 @@ task.spawn(function()
     local CombatUtil = nil
     pcall(function() CombatUtil = require(replicated.Modules.CombatUtil) end)
     while task.wait(0.05) do
-        if not getgenv().Configs.FastAttack or not CombatUtil then continue end
+        if not _G.Configs.FastAttack or not CombatUtil then continue end
         pcall(function()
             local char  = Player.Character
             if not char or not char:FindFirstChild("HumanoidRootPart") then return end
@@ -3344,7 +3419,7 @@ end)
 --// ================== RACE V4 MOON + LEVER + GEAR ==================
 task.spawn(function()
     while task.wait(1) do
-        if not (getgenv().Configs.Quest["Pull Lerver"] and CurrentQuest == "PullLever") then continue end
+        if not (_G.Configs.Quest["Pull Lerver"] and CurrentQuest == "PullLever") then continue end
         pcall(function()
             local myst = Workspace.Map:FindFirstChild("MysticIsland")
             if not myst then return end
@@ -3387,7 +3462,7 @@ end)
 --// ================== DRAGON DOJO BELT QUESTS (FULL) ==================
 task.spawn(function()
     while task.wait(0.5) do
-        if not getgenv().Configs.Dragon.DojoBelt then continue end
+        if not _G.Configs.Dragon.DojoBelt then continue end
         pcall(function()
             local net = replicated.Modules.Net:FindFirstChild("RF/InteractDragonQuest")
             if not net then return end
@@ -3400,20 +3475,20 @@ task.spawn(function()
                     local m = GetAliveBoss("Skull Slayer")
                     if m then TweenTo(m.HumanoidRootPart.CFrame * CFrame.new(0, 20, 0)) end
                 elseif belt == "Yellow" then
-                    getgenv().Configs.SeaEvents.Enable = true
-                    getgenv().Configs.SeaEvents.KillSeaBeast = true
-                    getgenv().Configs.SeaEvents.AutoSail = true
+                    _G.Configs.SeaEvents.Enable = true
+                    _G.Configs.SeaEvents.KillSeaBeast = true
+                    _G.Configs.SeaEvents.AutoSail = true
                 elseif belt == "Green" then
-                    getgenv().Configs.SeaEvents.AutoSail = true
+                    _G.Configs.SeaEvents.AutoSail = true
                 elseif belt == "Purple" then
                     -- Reuse existing elite hunter system
                     CurrentQuest = "EliteHunters"
                 elseif belt == "Red" then
-                    getgenv().Configs.SeaEvents.KillFishBoat = true
-                    getgenv().Configs.SeaEvents.AutoSail = true
+                    _G.Configs.SeaEvents.KillFishBoat = true
+                    _G.Configs.SeaEvents.AutoSail = true
                 elseif belt == "Black" then
-                    getgenv().Configs.Prehistoric.FindIsland = true
-                    getgenv().Configs.Prehistoric.PatchEvent = true
+                    _G.Configs.Prehistoric.FindIsland = true
+                    _G.Configs.Prehistoric.PatchEvent = true
                 end
             end
         end)
@@ -3423,7 +3498,7 @@ end)
 --// ================== AUTO FACTORY RAID (SEA 2) ==================
 task.spawn(function()
     while task.wait(2) do
-        if not (getgenv().Configs.SeaEvents and getgenv().Configs.SeaEvents.AutoFactory) then continue end
+        if not (_G.Configs.SeaEvents and _G.Configs.SeaEvents.AutoFactory) then continue end
         if World2 then
             local core = GetAliveBoss("Core")
             if core then
@@ -3438,7 +3513,7 @@ end)
 --// ================== AUTO PIRATE RAID (SEA 1) ==================
 task.spawn(function()
     while task.wait(2) do
-        if not (getgenv().Configs.SeaEvents and getgenv().Configs.SeaEvents.AutoPirateRaid) then continue end
+        if not (_G.Configs.SeaEvents and _G.Configs.SeaEvents.AutoPirateRaid) then continue end
         if World1 then
             local mob = GetAliveMonster("Galley Pirate") or GetAliveMonster("Galley Captain")
             if mob then
@@ -3453,7 +3528,7 @@ end)
 --// ================== AUTO TRAINING DUMMY ==================
 task.spawn(function()
     while task.wait(1) do
-        if not getgenv().Configs.Misc.AutoTrainingDummy then continue end
+        if not _G.Configs.Misc.AutoTrainingDummy then continue end
         pcall(function()
             if Player.PlayerGui.Main.Quest.Visible == false then
                 replicated.Remotes.CommF_:InvokeServer("ArenaTrainer")
@@ -3472,7 +3547,7 @@ end)
 --// ================== AUTO CITIZEN QUEST (KEN V2 UNLOCK) ==================
 task.spawn(function()
     while task.wait(1) do
-        if not getgenv().Configs.Misc.AutoCitizenQuest then continue end
+        if not _G.Configs.Misc.AutoCitizenQuest then continue end
         pcall(function()
             local progress = replicated.Remotes.CommF_:InvokeServer("CitizenQuestProgress", "Citizen")
             if progress == 0 then
@@ -3516,10 +3591,10 @@ local bossHopList = {
 
 for _, boss in ipairs(bossHopList) do
     local cfgKey = "AutoHop" .. boss.Name:gsub(" ", "")
-    getgenv().Configs.BossFarming[cfgKey] = false
+    _G.Configs.BossFarming[cfgKey] = false
     task.spawn(function()
         while task.wait(1) do
-            if not getgenv().Configs.BossFarming[cfgKey] then continue end
+            if not _G.Configs.BossFarming[cfgKey] then continue end
             pcall(function()
                 if currentWorld ~= boss.World then return end
                 local b = GetAliveBoss(boss.Name)
@@ -3536,7 +3611,7 @@ end
 --// ================== AUTO LEGENDARY SWORD DEALER & TRUE TRIPLE KATANA ==================
 task.spawn(function()
     while task.wait(60) do
-        if not (World2 and getgenv().Configs.AutoFarming) then continue end
+        if not (World2 and _G.Configs.AutoFarming) then continue end
         pcall(function()
             if Player.Data.Beli.Value >= 2500000 then
                 replicated.Remotes.CommF_:InvokeServer("LegendarySwordDealer", "1")
@@ -3560,7 +3635,7 @@ end)
 --// ================== AUTO BUY HAKI COLORS & RACE REROLL ==================
 task.spawn(function()
     while task.wait(5) do
-        if not getgenv().Configs.Quest["RGB Haki"] or Player.Data.Level.Value < 2000 then continue end
+        if not _G.Configs.Quest["RGB Haki"] or Player.Data.Level.Value < 2000 then continue end
         pcall(function()
             if replicated.Remotes.CommF_:InvokeServer("HornedMan", "Bet") ~= 1 then
                 replicated.Remotes.CommF_:InvokeServer("HornedMan", "Bet")
@@ -3585,7 +3660,7 @@ end)
 --// ================== SERVER HOP FOR LOW PLAYERS / PING ==================
 task.spawn(function()
     while task.wait(60) do
-        if not (getgenv().Configs.SeaEvents and getgenv().Configs.SeaEvents.HopLowPing) then continue end
+        if not (_G.Configs.SeaEvents and _G.Configs.SeaEvents.HopLowPing) then continue end
         pcall(function()
             if #Players:GetPlayers() > 8 then
                 HopLowServer(6)
@@ -3637,19 +3712,19 @@ UpdateStatus("Part 4 (Rewritten) – Advanced Combat, Puzzles, Raids, & Boss Sys
 --]]
 
 --// ================== CONFIGS EXTENSION ==================
-getgenv().Configs = getgenv().Configs or {}
-getgenv().Configs.AutoStoreFruit      = false
-getgenv().Configs.AutoCollectFruit    = false
-getgenv().Configs.AutoRandomFruit     = false
-getgenv().Configs.AutoCollectChest    = false
-getgenv().Configs.AutoBerry           = false
-getgenv().Configs.AutoRandomBone      = false
-getgenv().Configs.AutoFarming         = true   -- master farm toggle
-getgenv().Configs.MasteryHealthPct    = 25
-getgenv().Configs.Misc.AutoTrainingDummy = false
-getgenv().Configs.Misc.AutoCitizenQuest = false
-getgenv().Configs.SeaEvents.AutoFactory    = false
-getgenv().Configs.SeaEvents.AutoPirateRaid = false
+_G.Configs = _G.Configs or {}
+_G.Configs.AutoStoreFruit      = false
+_G.Configs.AutoCollectFruit    = false
+_G.Configs.AutoRandomFruit     = false
+_G.Configs.AutoCollectChest    = false
+_G.Configs.AutoBerry           = false
+_G.Configs.AutoRandomBone      = false
+_G.Configs.AutoFarming         = true   -- master farm toggle
+_G.Configs.MasteryHealthPct    = 25
+_G.Configs.Misc.AutoTrainingDummy = false
+_G.Configs.Misc.AutoCitizenQuest = false
+_G.Configs.SeaEvents.AutoFactory    = false
+_G.Configs.SeaEvents.AutoPirateRaid = false
 
 --// ================== COMPLETE FIGHTING STYLES AUTO BUY & MASTERY ==================
 local FS = {
@@ -3819,10 +3894,10 @@ local weaponQuests = {
 
 for _, wq in ipairs(weaponQuests) do
     local cfgKey = "Auto" .. wq.name:gsub("[%s%(%)]", "")
-    getgenv().Configs.BossFarming[cfgKey] = false
+    _G.Configs.BossFarming[cfgKey] = false
     task.spawn(function()
         while task.wait(1) do
-            if not getgenv().Configs.BossFarming[cfgKey] then continue end
+            if not _G.Configs.BossFarming[cfgKey] then continue end
             pcall(function()
                 if wq.need and not wq.need() then return end
                 if currentWorld ~= wq.world then return end
@@ -3875,7 +3950,7 @@ end)
 --// ================== AUTO RANDOM BONE BUY ==================
 task.spawn(function()
     while task.wait(5) do
-        if not getgenv().Configs.AutoRandomBone then continue end
+        if not _G.Configs.AutoRandomBone then continue end
         pcall(function()
             while replicated.Remotes.CommF_:InvokeServer("Bones", "Check") > 0 do
                 replicated.Remotes.CommF_:InvokeServer("Bones", "Buy", 1, 1)
@@ -3899,7 +3974,7 @@ end)
 --// ================== AUTO FRUIT STORE / COLLECT / RANDOM ==================
 task.spawn(function()
     while task.wait(3) do
-        if not getgenv().Configs.AutoStoreFruit then continue end
+        if not _G.Configs.AutoStoreFruit then continue end
         pcall(function()
             for _, tool in ipairs(Player.Backpack:GetChildren()) do
                 if tool:IsA("Tool") and tool:GetAttribute("OriginalName") and string.find(tool.Name, "Fruit") then
@@ -3917,7 +3992,7 @@ end)
 
 task.spawn(function()
     while task.wait(2) do
-        if not getgenv().Configs.AutoCollectFruit then continue end
+        if not _G.Configs.AutoCollectFruit then continue end
         pcall(function()
             for _, obj in ipairs(Workspace:GetChildren()) do
                 if obj:IsA("Tool") and obj.Name:find("Fruit") and obj:FindFirstChild("Handle") then
@@ -3933,7 +4008,7 @@ end)
 
 task.spawn(function()
     while task.wait(10) do
-        if not getgenv().Configs.AutoRandomFruit then continue end
+        if not _G.Configs.AutoRandomFruit then continue end
         pcall(function() replicated.Remotes.CommF_:InvokeServer("Cousin", "Buy") end)
     end
 end)
@@ -3942,7 +4017,7 @@ end)
 local ChestCollectCount = 0
 task.spawn(function()
     while task.wait(1) do
-        if not getgenv().Configs.AutoCollectChest then continue end
+        if not _G.Configs.AutoCollectChest then continue end
         pcall(function()
             local chest = GetChest()
             if chest then
@@ -3956,7 +4031,7 @@ end)
 
 task.spawn(function()
     while task.wait(1) do
-        if not getgenv().Configs.AutoBerry then continue end
+        if not _G.Configs.AutoBerry then continue end
         pcall(function()
             for _, bush in ipairs(Workspace:GetDescendants()) do
                 if bush:IsA("Model") and bush:GetAttribute("BerryBush") then
@@ -3976,7 +4051,7 @@ end)
 --// ================== AUTO FACTORY / PIRATE RAID ==================
 task.spawn(function()
     while task.wait(2) do
-        if not (getgenv().Configs.SeaEvents and getgenv().Configs.SeaEvents.AutoFactory) then continue end
+        if not (_G.Configs.SeaEvents and _G.Configs.SeaEvents.AutoFactory) then continue end
         if World2 then
             local core = GetAliveBoss("Core")
             if core then
@@ -3990,7 +4065,7 @@ end)
 
 task.spawn(function()
     while task.wait(2) do
-        if not (getgenv().Configs.SeaEvents and getgenv().Configs.SeaEvents.AutoPirateRaid) then continue end
+        if not (_G.Configs.SeaEvents and _G.Configs.SeaEvents.AutoPirateRaid) then continue end
         if World1 then
             local mob = GetAliveMonster("Galley Pirate") or GetAliveMonster("Galley Captain")
             if mob then
@@ -4005,7 +4080,7 @@ end)
 --// ================== AUTO TRAINING DUMMY ==================
 task.spawn(function()
     while task.wait(1) do
-        if not getgenv().Configs.Misc.AutoTrainingDummy then continue end
+        if not _G.Configs.Misc.AutoTrainingDummy then continue end
         pcall(function()
             if Player.PlayerGui.Main.Quest.Visible == false then
                 replicated.Remotes.CommF_:InvokeServer("ArenaTrainer")
@@ -4024,7 +4099,7 @@ end)
 --// ================== AUTO CITIZEN QUEST (KEN V2 UNLOCK) ==================
 task.spawn(function()
     while task.wait(1) do
-        if not getgenv().Configs.Misc.AutoCitizenQuest then continue end
+        if not _G.Configs.Misc.AutoCitizenQuest then continue end
         pcall(function()
             local progress = replicated.Remotes.CommF_:InvokeServer("CitizenQuestProgress", "Citizen")
             if progress == 0 then
@@ -4050,7 +4125,7 @@ end)
 --// ================== KILL AURA ENHANCED ==================
 task.spawn(function()
     while task.wait(0.05) do
-        if not getgenv().Configs.AutoFarming then continue end
+        if not _G.Configs.AutoFarming then continue end
         pcall(function()
             for _, enemy in ipairs(Workspace.Enemies:GetChildren()) do
                 if enemy:FindFirstChild("Humanoid") and enemy.Humanoid.Health > 0 and enemy:FindFirstChild("HumanoidRootPart") then
@@ -4088,7 +4163,7 @@ task.spawn(function()
                 end
             end
             -- White screen disable if configured
-            if getgenv().Configs.AutoCyborg and getgenv().Configs.AutoCyborg.WhiteScreen then
+            if _G.Configs.AutoCyborg and _G.Configs.AutoCyborg.WhiteScreen then
                 RunService:Set3dRenderingEnabled(false)
             else
                 RunService:Set3dRenderingEnabled(true)
